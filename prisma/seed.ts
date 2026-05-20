@@ -181,25 +181,31 @@ function createPosterSvg(movie: (typeof movies)[number]) {
   const titleSvg = titleLines
     .map(
       (line, index) =>
-        `<text x="60" y="${250 + index * 58}" font-size="48" font-weight="800" fill="#ffffff">${escapeXml(line)}</text>`,
+        `<text x="96" y="${300 + index * 64}" font-size="58" font-weight="800" fill="#ffffff">${escapeXml(line)}</text>`,
     )
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="960" viewBox="0 0 640 960">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
   <defs>
     <linearGradient id="posterGradient" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="${backgroundColor}"/>
       <stop offset="100%" stop-color="#111827"/>
     </linearGradient>
+    <radialGradient id="accentGlow" cx="70%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="${accentColor}" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="${accentColor}" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="640" height="960" fill="url(#posterGradient)"/>
-  <circle cx="520" cy="150" r="110" fill="${accentColor}" opacity="0.85"/>
-  <rect x="40" y="40" width="560" height="880" rx="28" fill="none" stroke="${accentColor}" stroke-width="8"/>
-  <text x="60" y="130" font-size="28" font-weight="700" fill="${accentColor}" letter-spacing="4">MOVIE MANAGEMENT</text>
+  <rect width="1280" height="720" fill="url(#posterGradient)"/>
+  <rect width="1280" height="720" fill="url(#accentGlow)"/>
+  <circle cx="1020" cy="168" r="180" fill="${accentColor}" opacity="0.85"/>
+  <circle cx="1110" cy="515" r="120" fill="#ffffff" opacity="0.08"/>
+  <rect x="56" y="56" width="1168" height="608" rx="30" fill="none" stroke="${accentColor}" stroke-width="8"/>
+  <text x="96" y="142" font-size="28" font-weight="700" fill="${accentColor}" letter-spacing="5">MOVIE MANAGEMENT</text>
   ${titleSvg}
-  <text x="60" y="780" font-size="34" font-weight="700" fill="#ffffff">${movie.yearReleased}</text>
-  <rect x="60" y="820" width="110" height="64" rx="12" fill="${accentColor}"/>
-  <text x="115" y="862" text-anchor="middle" font-size="30" font-weight="900" fill="#111827">${movie.rating}</text>
+  <text x="96" y="585" font-size="34" font-weight="700" fill="#ffffff">${movie.yearReleased}</text>
+  <rect x="220" y="546" width="112" height="58" rx="12" fill="${accentColor}"/>
+  <text x="276" y="584" text-anchor="middle" font-size="28" font-weight="900" fill="#111827">${movie.rating}</text>
 </svg>`;
 }
 
