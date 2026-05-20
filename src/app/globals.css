@@ -1,26 +1,192 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+.theme-dark {
+  --nf-canvas: #141414;
+  --nf-elevated: #181818;
+  --nf-header: #000000;
+  --nf-card: #2f2f2f;
+  --nf-text: #ffffff;
+  --nf-text-soft: #e5e5e5;
+  --nf-text-mid: #808080;
+  --nf-text-dim: #737373;
+  --nf-border: #333333;
+  --nf-input-bg: rgba(22, 22, 22, 0.7);
+  --nf-input-border: rgba(128, 128, 128, 0.7);
+  --nf-secondary-bg: rgba(109, 109, 110, 0.7);
+  --nf-secondary-bg-hover: rgba(109, 109, 110, 0.4);
+  --nf-scrim-top: rgba(0, 0, 0, 0.7);
+  --nf-billboard-fade: 20, 20, 20;
+}
+
+.theme-light {
+  --nf-canvas: #f5f5f5;
+  --nf-elevated: #ffffff;
+  --nf-header: #ffffff;
+  --nf-card: #e5e5e5;
+  --nf-text: #141414;
+  --nf-text-soft: #2a2a2a;
+  --nf-text-mid: #6b6b6b;
+  --nf-text-dim: #8a8a8a;
+  --nf-border: #d4d4d4;
+  --nf-input-bg: rgba(255, 255, 255, 0.9);
+  --nf-input-border: rgba(60, 60, 60, 0.4);
+  --nf-secondary-bg: rgba(40, 40, 40, 0.1);
+  --nf-secondary-bg-hover: rgba(40, 40, 40, 0.2);
+  --nf-scrim-top: rgba(255, 255, 255, 0.7);
+  --nf-billboard-fade: 245, 245, 245;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-nf-red: #e50914;
+  --color-nf-red-deep: #b81d24;
+  --color-nf-match: #46d369;
+  --color-nf-canvas: var(--nf-canvas);
+  --color-nf-elevated: var(--nf-elevated);
+  --color-nf-header: var(--nf-header);
+  --color-nf-card: var(--nf-card);
+  --color-nf-text: var(--nf-text);
+  --color-nf-text-soft: var(--nf-text-soft);
+  --color-nf-text-mid: var(--nf-text-mid);
+  --color-nf-text-dim: var(--nf-text-dim);
+  --color-nf-border: var(--nf-border);
+  --font-sans: var(--font-inter), Helvetica, Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background: var(--nf-canvas);
+  color: var(--nf-text);
+  font-family: var(--font-inter), Helvetica, Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+html button:not(:disabled),
+html a,
+html label[for],
+html [role="button"],
+html summary {
+  cursor: pointer;
+}
+
+html button:disabled {
+  cursor: not-allowed;
+}
+
+/* Hide horizontal scrollbar on rails but keep scrollability */
+.nf-rail {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.nf-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hover-scale poster cards (used in grid) */
+.nf-card {
+  transition:
+    transform 250ms cubic-bezier(0.5, 0, 0.1, 1),
+    box-shadow 250ms ease;
+  transform-origin: center center;
+  will-change: transform;
+  position: relative;
+}
+
+.nf-card:hover {
+  transform: scale(1.08);
+  z-index: 30;
+  box-shadow: rgba(0, 0, 0, 0.75) 0px 6px 16px;
+}
+
+/* Billboard gradient fade */
+.nf-billboard-fade {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(var(--nf-billboard-fade), 0) 50%,
+    var(--nf-canvas) 100%
+  );
+}
+
+.nf-top-scrim {
+  background: linear-gradient(
+    180deg,
+    var(--nf-scrim-top) 0%,
+    transparent 100%
+  );
+}
+
+/* Skeleton shimmer */
+@keyframes nf-shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
   }
 }
+.nf-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--nf-card) 0%,
+    color-mix(in srgb, var(--nf-card) 60%, var(--nf-text) 5%) 50%,
+    var(--nf-card) 100%
+  );
+  background-size: 800px 100%;
+  animation: nf-shimmer 1.4s linear infinite;
+}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Modal backdrop blur */
+.nf-modal-backdrop {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Focus ring (white border on focus per Netflix inputs) */
+.nf-input:focus {
+  outline: none;
+  border-color: var(--nf-text);
+}
+
+/* Floating label input */
+.nf-float-label {
+  position: relative;
+}
+.nf-float-label input {
+  width: 100%;
+  padding: 22px 20px 8px;
+  background: var(--nf-input-bg);
+  border: 1px solid var(--nf-input-border);
+  border-radius: 4px;
+  color: var(--nf-text);
+  font-size: 16px;
+}
+.nf-float-label input:focus {
+  outline: none;
+  border-color: var(--nf-text);
+}
+.nf-float-label label {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  color: var(--nf-text-mid);
+  font-size: 16px;
+  pointer-events: none;
+  transition:
+    transform 150ms ease,
+    font-size 150ms ease,
+    top 150ms ease;
+}
+.nf-float-label input:focus + label,
+.nf-float-label input:not(:placeholder-shown) + label {
+  top: 6px;
+  font-size: 12px;
 }
